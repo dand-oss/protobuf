@@ -21,6 +21,10 @@ foreach(_library ${_protobuf_libraries})
   elseif (APPLE)
     set_property(TARGET ${_library}
       PROPERTY INSTALL_RPATH "@loader_path")
+    if (protobuf_WITH_ZLIB AND ASV_PLAT_PORTS)
+      set_property(TARGET ${_library} APPEND
+        PROPERTY INSTALL_RPATH "@loader_path/../../zlib-ng/lib")
+    endif()
   endif()
   install(TARGETS ${_library} EXPORT protobuf-targets
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT ${_library}
